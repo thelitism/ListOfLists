@@ -1,0 +1,10 @@
+# Compiled Java files
+*.class
+
+# Build output
+out/
+bin/
+
+# Operating system files
+.DS_Store
+Thumbs.db
