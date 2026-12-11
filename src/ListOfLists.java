@@ -1,6 +1,6 @@
 import java.util.*;
 
-public class ListOfLists<T> implements Iterable<T>{
+public class ListOfLists<T> implements Iterable<T> {
 
     interface ListAggregationStrategy<E, R> {
         R aggregateList(List<E> input);
@@ -10,22 +10,23 @@ public class ListOfLists<T> implements Iterable<T>{
 
     public void addToList(int listNumber, T element) {
 
-    if (listNumber < 0) {
-        throw new IllegalArgumentException(
-            "List number cannot be negative: " + listNumber
-        );
-    }
+        if (listNumber < 0) {
+            throw new IllegalArgumentException(
+                "List number cannot be negative: " + listNumber
+            );
+        }
 
-    // Leere Listen auffüllen bis listNumber gültig wird
-    while (content.size() <= listNumber) {
-        content.add(new ArrayList<>());
-    }
+        // Leere Listen auffüllen bis listNumber gültig wird
+        while (content.size() <= listNumber) {
+            content.add(new ArrayList<>());
+        }
 
-    content.get(listNumber).add(element);
-}
+        content.get(listNumber).add(element);
+
+    }
 
     @Override
-    public Iterator<T> iterator(){
+    public Iterator<T> iterator() {
         return new FlatIterator();
     }
 
@@ -38,7 +39,7 @@ public class ListOfLists<T> implements Iterable<T>{
         return results;
     }
 
-    class FlatIterator implements Iterator<T>{
+    class FlatIterator implements Iterator<T> {
 
         private int outerIndex = 0;
         private int innerIndex = 0;

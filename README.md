@@ -81,3 +81,36 @@ It has been further refined with additional input validation, type-safe generics
 ## License
 
 This project is provided just for educational and portfolio purposes.
+
+
+## Example Output
+
+Running `Main.java` demonstrates flattening nested lists and applying aggregation strategies.
+
+```text
+All names:
+John
+Eve
+Bob
+
+Concatenated lists:
+[John-Eve, Bob]
+
+Sum of each list:
+[30, 20]
+```
+
+## Running the Example
+
+Compile the source files:
+
+```bash
+mkdir -p out
+javac -Xlint:all -d out src/*.java
+```
+
+Run the example:
+
+```bash
+java -cp out Main
+```
